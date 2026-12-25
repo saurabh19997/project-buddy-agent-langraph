@@ -11,9 +11,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Generated agent output
-generated_project/
-
 # OS files
 .DS_Store
 Thumbs.db

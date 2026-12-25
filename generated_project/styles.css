@@ -1,0 +1,112 @@
+/* Base page layout */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Container for the switch and label */
+.switch-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* space between switch and label */
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Classic iOS‑style toggle switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+/* Hide the native checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider (track) */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+/* The knob inside the slider */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #fff;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+/* When the checkbox is checked */
+input:checked + .slider {
+    background-color: #66bb6a; /* green when ON */
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* State label – shows ON / OFF */
+.state-label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background-color: #d32f2f; /* default OFF – red */
+    user-select: none;
+}
+
+/* Optional classes that JS can toggle for colour change */
+#stateLabel.ON {
+    background-color: #66bb6a; /* green */
+}
+
+#stateLabel.OFF {
+    background-color: #d32f2f; /* red */
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 480px) {
+    .switch {
+        width: 45px;
+        height: 26px;
+    }
+    .slider:before {
+        height: 18px;
+        width: 18px;
+        left: 4px;
+        bottom: 4px;
+    }
+    input:checked + .slider:before {
+        transform: translateX(19px);
+    }
+    .state-label {
+        font-size: 1rem;
+    }
+}
